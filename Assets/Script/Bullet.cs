@@ -66,11 +66,18 @@ public class Bullet : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        // 1) 레이어 필터(비대상은 무시)
         if (((1 << other.gameObject.layer) & targetLayer.value) == 0) return;
 
-        var tgt = other.GetComponent<TargetController>();
-        if (tgt) tgt.TakeDamage(damage);
+        // 2) Enemy 컴포넌트 찾기 (Collider가 자식일 수도 있으니 Parent도 확인)
+        Enemy enemy = other.GetComponent<Enemy>();
+        if (!enemy) enemy = other.GetComponentInParent<Enemy>();
+        if (!enemy) return;
 
+        // 3) 데미지 적용
+        enemy.TakeDamage(damage, transform.position);
+
+        // 4) 총알 제거
         Destroy(gameObject);
     }
 }
