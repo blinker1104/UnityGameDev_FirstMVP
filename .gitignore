@@ -52,16 +52,16 @@ Assets/AssetStoreTools*
 # If you use PlasticSCM
 PlasticSCM/
 
-# Git LFS tracked binary files
-*.png
-*.jpg
-*.jpeg
-*.tga
-*.psd
-*.exr
-*.mp4
-*.wav
-*.mp3
-*.fbx
-*.blend
-*.prefab
+# # Git LFS tracked binary files
+# *.png
+# *.jpg
+# *.jpeg
+# *.tga
+# *.psd
+# *.exr
+# *.mp4
+# *.wav
+# *.mp3
+# *.fbx
+# *.blend
+# *.prefab
